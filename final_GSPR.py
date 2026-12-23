@@ -273,7 +273,7 @@ def confirm_recording(original_text):
         speak(f"Did you say: {original_text}?")
         speak("Please answer hello fambot 'yes yes yes' or 'no no no' after the sound")
         time.sleep(1)
-        playsound("nigga2.mp3")
+        playsound("beep.mp3")
         response = recognize_speech(5)
 
         if response is None:
@@ -294,12 +294,12 @@ def get_user_input():
     while True:
         # Voice introduction
         speak("Hi, I am fambot. How can I help you? Speak you command after the")
-        playsound("nigga2.mp3")  # Changed sound file name
+        playsound("beep.mp3")  # Changed sound file name
         speak("sound")
 
         # Countdown
         time.sleep(0.5)
-        playsound("/home/pcms/catkin_ws/nigga2.mp3")
+        playsound("/home/pcms/catkin_ws/beep.mp3")
 
         user_text = recognize_speech(10)
 
@@ -327,12 +327,12 @@ def ask_question(question):
         speak(question)
         speak("please speak the entire sentence, for example my name is Fambot")
         speak("speak after the")
-        playsound("nigga2.mp3")  # Changed sound file name
+        playsound("beep.mp3")  # Changed sound file name
         speak("sound")
 
         # Countdown
         time.sleep(1)
-        playsound("/home/pcms/catkin_ws/nigga2.mp3")
+        playsound("/home/pcms/catkin_ws/beep.mp3")
 
         user_text = recognize_speech(5)
 
@@ -379,7 +379,7 @@ def confirm_recording(original_text):
         speak(f"Did you say: {original_text}?")
         speak("Please answer hello fambot 'yes yes yes' or 'no no no' after the sound")
         time.sleep(1)
-        playsound("nigga2.mp3")
+        playsound("beep.mp3")
         response = recognize_speech(5)
 
         if response is None:
@@ -735,7 +735,7 @@ if __name__ == "__main__":
         gg = post_message_request("first", user_input, "")  # step
         print("post", gg)
         # get gemini answer
-        nigga = 1
+        poll_status = 1
         while True:
             r = requests.get("http://192.168.50.147:8888/Fambot", timeout=2.5)
             response_data = r.text
@@ -1126,10 +1126,10 @@ if __name__ == "__main__":
                             speak("hello guest can u speak your name to me")
                             speak("speak it in complete sentence, for example, my name is fambot")
                             speak("speak after the")
-                            playsound("nigga2.mp3")
+                            playsound("beep.mp3")
                             speak("sound")
                             time.sleep(0.5)
-                            playsound("nigga2.mp3")
+                            playsound("beep.mp3")
                             step_speak = 1
                         if step_speak == 1:
                             skip_cnt_vd += 1
@@ -1531,12 +1531,12 @@ if __name__ == "__main__":
                     answer = "none"
                     none_cnt = 0
                     speak("dear guest please speak your question in complete sentence after the")
-                    playsound("nigga2.mp3")
+                    playsound("beep.mp3")
                     speak("sound")
                     #time.sleep(0.5)
                     speak("for example hi robot what day is it today")
                     #time.sleep(0.5)
-                    playsound("nigga2.mp3")
+                    playsound("beep.mp3")
                     step_action = 3
                 if step_action == 3:
                     now1 = datetime.now()

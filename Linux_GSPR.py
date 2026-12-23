@@ -274,7 +274,7 @@ def confirm_recording(original_text):
         speak(f"Did you say: {original_text}?")
         speak("Please answer hello fambot 'yes' or 'no' after the sound")
         time.sleep(1)
-        playsound("nigga2.mp3")
+        playsound("beep.mp3")
         response = recognize_speech(5)
 
         if response is None:
@@ -295,12 +295,12 @@ def get_user_input():
     while True:
         # Voice introduction
         speak("Hi, I am fambot. How can I help you? Speak after the")
-        playsound("nigga2.mp3")  # Changed sound file name
+        playsound("beep.mp3")  # Changed sound file name
         speak("sound, please wait a few seconds to start")
 
         # Countdown
         time.sleep(1)
-        playsound("nigga2.mp3")
+        playsound("beep.mp3")
 
         user_text = recognize_speech(10)
 
@@ -326,12 +326,12 @@ def ask_question(question):
         speak(question)
         speak("please speak the entire sentence, for example my name is Fambot")
         speak("speak after the")
-        playsound("nigga2.mp3")  # Changed sound file name
+        playsound("beep.mp3")  # Changed sound file name
         speak("sound, please wait for a few seconds to start")
 
         # Countdown
         time.sleep(1)
-        playsound("nigga2.mp3")
+        playsound("beep.mp3")
 
         user_text = recognize_speech(5)
 
@@ -416,7 +416,7 @@ if __name__ == "__main__":
         gg = post_message_request(0, user_input)  # step
         print("post", gg)
         # get gemini answer
-        nigga = 1
+        poll_status = 1
         while True:
             r = requests.get("http://192.168.50.147:8888/Fambot", timeout=2.5)
             response_data = r.text
