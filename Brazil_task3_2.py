@@ -12,7 +12,7 @@ pathnum = r"C:/Users/rayso/Desktop/python/"
 genai.configure(api_key='AIzaSyBdTRu-rcBKbf86gjiMNtezBu1dEuxrWyE')
 model = genai.GenerativeModel("gemini-2.0-flash")
 cnt_yy = 0
-answernigga = ""
+answer_text = ""
 
 while True:
     while True:
@@ -69,19 +69,19 @@ while True:
             a = str(response)
             print(a)
             matches = re.findall(r'\*\*\*\*\*\*(.*?)\*\*\*\*\*\*', a)
-            answernigga = ""
+            answer_text = ""
             for match in matches:
                 g = match.strip()
-                answernigga = g
+                answer_text = g
                 print(g)
-            if answernigga != "": break
+            if answer_text != "": break
     if dictt["Steps"] == "feature":
         questions = {
             "Question1": "None",
             "Question2": "None",
             "Question3": "None",
             "Steps": 200,
-            "Voice": answernigga,
+            "Voice": answer_text,
             "Questionasking": "None",
             "answer": "None"
         }

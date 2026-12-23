@@ -12,7 +12,7 @@ if __name__ == "__main__":
     s = ""
     rospy.Subscriber("/voice/text", Voice, callback_voice)
     pre_s = ""
-    name_cnt= pre_name_cnt= "nigga"
+    name_cnt= pre_name_cnt= "init"
     while not rospy.is_shutdown():
         rospy.Rate(10).sleep()
         confirm_command = 0

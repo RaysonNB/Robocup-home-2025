@@ -504,7 +504,7 @@ if __name__ == "__main__":
         # step
         print("post", gg)
         # get gemini answer
-        nigga = 1
+        poll_status = 1
         while True:
             r = requests.get("http://172.20.10.5:8888/Fambot", timeout=2.5)
             response_data = r.text
@@ -560,11 +560,11 @@ if __name__ == "__main__":
         questiong = ""
         if "$ROOM1" in liyt:
             questiong = liyt["$ROOM1"].lower()
-            if "nigga room" in questiong:
+            if "dining room" in questiong:
                 dining_room_action = 1
         if "ROOM1" in liyt:
             questiong = liyt["ROOM1"].lower()
-            if "nigga room" in questiong:
+            if "dining room" in questiong:
                 dining_room_action = 1
 
         # Questions, Names, Position
@@ -994,7 +994,7 @@ if __name__ == "__main__":
                             # speak("hello")
                             speak("hello guest what is your name")
                             speak("please speak it in complete sentence, for example, my name is fambot")
-                            playsound("nigga2.mp3")
+                            playsound("beep.mp3")
                             step_speak = 1
                         if step_speak == 1:
                             s = s.lower()
@@ -1018,7 +1018,7 @@ if __name__ == "__main__":
                                 repeat_cnt += 1
                             if (name_cnt == "none" and s != "") or repeat_cnt >= 120:
                                 speak("please speak louder and closer")
-                                playsound("nigga2.mp3")
+                                playsound("beep.mp3")
                                 repeat_cnt = 0
                             s = ""
                             if name_cnt != "none":
@@ -1506,10 +1506,10 @@ if __name__ == "__main__":
                     none_cnt = 0
                     speak(real_name)
                     speak("hello, dear guest please speak your question in complete sentence after the")
-                    playsound("nigga2.mp3")
+                    playsound("beep.mp3")
                     speak("sound")
                     time.sleep(0.5)
-                    playsound("nigga2.mp3")
+                    playsound("beep.mp3")
                     step_action = 3
                 if step_action == 3:
                     now1 = datetime.now()
@@ -1538,7 +1538,7 @@ if __name__ == "__main__":
                         step_action = 4
                     if name_cnt == "none" and none_cnt >= 250:
                         speak("speak it louder and closer")
-                        playsound("nigga2.mp3")
+                        playsound("beep.mp3")
                         none_cnt = 0
                         failed_cnt += 1
                     elif name_cnt != "none":

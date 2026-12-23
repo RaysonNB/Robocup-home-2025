@@ -154,14 +154,14 @@ if __name__ == "__main__":
     print("sever2")
     step = "none"
     confirm_command = 0
-    nigga_meter=2000
-    for iii in range(round(nigga_meter/100)):
+    move_distance=2000
+    for iii in range(round(move_distance/100)):
         move(0.2,0)
         time.sleep(0.5)
     speak("I am ready")
     meter=1000
     print("0")
-    finded_niggasss=0
+    found_guests=0
     speak_j=""
     output_dir = "/home/pcms/catkin_ws/src/beginner_tutorials/src/m1_evidence/"
     speak("To all audience please put your hand under your shoulder")
@@ -172,8 +172,8 @@ if __name__ == "__main__":
         depth_ddd = 0
         skip_voice_cnt=0
         repeat_cnt=0
-        repeatnigga=0
-        if finded_niggasss>=2:
+        retry_cnt=0
+        if found_guests>=2:
             break
         while not rospy.is_shutdown():
             # voice check
@@ -234,7 +234,7 @@ if __name__ == "__main__":
 
                     x, z = 0, 0
                     if t_idx != -1:
-                        print("nigga")
+                        print("detected")
                         p5 = list(map(int, poses[t_idx][5][:2]))
                         p6 = list(map(int, poses[t_idx][6][:2]))
                         cx = (p5[0] + p6[0]) // 2
@@ -348,8 +348,8 @@ if __name__ == "__main__":
                 if (s != "") or repeat_cnt>=80:
                     speak("please repeat louder and closer")
                     repeat_cnt=0
-                    repeatnigga+=1
-                if repeatnigga>=4:
+                    retry_cnt+=1
+                if retry_cnt>=4:
                     speak("I got it")
                     step_action=9
             if step_action == 9:
@@ -396,7 +396,7 @@ if __name__ == "__main__":
                     move(0.2,0)
                     time.sleep(0.5)
                 time.sleep(3)
-                finded_niggasss+=1
+                found_guests+=1
                 break
             cv2.imshow("frame", code_image)
             key = cv2.waitKey(1)
