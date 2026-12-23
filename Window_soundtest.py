@@ -26,7 +26,7 @@ def confirm_recording(original_text):
         speak(f"Did you say: {original_text}?")
         speak("Please answer hello fambot 'yes' or 'no' after the sound")
         time.sleep(1)
-        playsound("nigga2.mp3")
+        playsound("beep.mp3")
         response = recognize_speech(5)
 
         if response is None:
@@ -47,12 +47,12 @@ def get_user_input(max_attempts=3):
     for attempt in range(max_attempts):
         # Voice introduction
         speak("Hi, I am fambot. How can I help you? Speak after the")
-        playsound("nigga2.mp3")  # Changed sound file name
+        playsound("beep.mp3")  # Changed sound file name
         speak("sound, please wait a few seconds to start")
 
         # Countdown
         time.sleep(1)
-        playsound("nigga2.mp3")
+        playsound("beep.mp3")
 
         user_text = recognize_speech(10)
 

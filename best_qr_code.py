@@ -60,7 +60,7 @@ if __name__ == "__main__":
         gg = post_message_request("first", user_input,"")  # step
         print("post", gg)
         # get gemini answer
-        nigga = 1
+        poll_status = 1
         while True:
             r = requests.get("http://192.168.50.147:8888/Fambot", timeout=2.5)
             response_data = r.text
