@@ -178,7 +178,7 @@ if __name__ == "__main__":
         depth_ddd = 0
         skip_voice_cnt=0
         repeat_cnt=0
-        repeatnigga=0
+        retry_cnt=0
         while not rospy.is_shutdown():
             # voice check
             # break
@@ -364,8 +364,8 @@ if __name__ == "__main__":
                 if (s != "") or repeat_cnt>=80:
                     speak("please repeat louder and closer")
                     repeat_cnt=0
-                    repeatnigga+=1
-                if repeatnigga>=3:
+                    retry_cnt+=1
+                if retry_cnt>=3:
                     speak("I got it")
                     step_action=9
             if step_action == 9:

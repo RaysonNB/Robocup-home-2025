@@ -239,13 +239,13 @@ if __name__ == "__main__":
             #hunter
             #olivia
             
-            speak("hello nigga can u speak your name to me")
+            speak("hello guest can u speak your name to me")
             speak("speak it in complete sentence, for example, my name is fambot")
             speak("speak after the")
-            playsound("nigga2.mp3")
+            playsound("beep.mp3")
             speak("sound")
             time.sleep(0.5)
-            playsound("nigga2.mp3")
+            playsound("beep.mp3")
             break
         frmaeshow=frame.copy()
         cv2.imshow("frame", resultImg)
