@@ -516,7 +516,7 @@ if __name__ == "__main__":
         gg = post_message_request("first", user_input, "")  # step
         print("post", gg)
         # get gemini answer
-        nigga = 1
+        poll_status = 1
         while True:
             r = requests.get("http://192.168.60.48:8888/Fambot", timeout=2.5)
             response_data = r.text
@@ -1059,10 +1059,10 @@ if __name__ == "__main__":
                             speak("hello guest can u speak your name to me")
                             speak("speak it in complete sentence, for example, my name is fambot")
                             speak("speak after the")
-                            playsound("nigga2.mp3")
+                            playsound("beep.mp3")
                             speak("sound")
                             time.sleep(0.5)
-                            playsound("nigga2.mp3")
+                            playsound("beep.mp3")
                             step_speak = 1
                         if step_speak == 1:
                             time.sleep(0.1)
@@ -1575,12 +1575,12 @@ if __name__ == "__main__":
                     none_cnt = 0
                     speak(real_name)
                     speak("please speak your question in complete sentence after the")
-                    playsound("nigga2.mp3")
+                    playsound("beep.mp3")
                     speak("sound")
                     # time.sleep(0.5)
                     speak("for example hi robot what day is it today")
                     # time.sleep(0.5)
-                    playsound("nigga2.mp3")
+                    playsound("beep.mp3")
                     step_action = 3
                 if step_action == 3:
                     now1 = datetime.now()

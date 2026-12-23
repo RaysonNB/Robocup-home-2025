@@ -456,7 +456,7 @@ if __name__ == "__main__":
             else:
                 move(0.2, 0)
         if action == "speak":
-            speak("hi nigga how can I help you")
+            speak("hi guest how can I help you")
             break
         cv2.imshow("frame", up_image)
         key = cv2.waitKey(1)

@@ -9,9 +9,9 @@ def speak(text):
     engine.say(text)
     engine.runAndWait()
     print(text)
-nigga=1
+poll_status=1
 while True:
-    if nigga == 2: break
+    if poll_status == 2: break
     r = sr.Recognizer()
     with sr.Microphone() as source:
         # Voice introduction
@@ -35,9 +35,9 @@ while True:
             recognized_text = r.recognize_google(audio_text)
             print("You said: " + recognized_text)
             speak("You said: " + recognized_text)
-            nigga=2
+            poll_status=2
         except sr.UnknownValueError:
             error_msg = "Sorry, I could not understand what you said. please speak it again"
             print(error_msg)
             speak(error_msg)
-            nigga=1
+            poll_status=1

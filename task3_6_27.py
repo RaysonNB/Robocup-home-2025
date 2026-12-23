@@ -282,17 +282,17 @@ if __name__ == "__main__":
     step = "fp"
     pre_s=""
     confirm_command = 0
-    for nigga_i in [1,2]:
+    for guest_idx in [1,2]:
         check_cnt=0
         walk_to("guest")
         time.sleep(1)
-        if nigga_i == 1:
+        if guest_idx == 1:
             speak("hello dear guest, can u stand one meter in front of me, i will take you a picture")
             speak("please walk backward until the camera can see your face and shoulder")
         else:
             speak("hello dear guest, can u stand in front of me")
         speak("My name is Fambot, please answer my following questions with louder voice, thank you")
-        if nigga_i == 2:
+        if guest_idx == 2:
             step="name"
         while not rospy.is_shutdown():
             now1 = datetime.now()
@@ -361,7 +361,7 @@ if __name__ == "__main__":
                     face_box = [mx1, my1, mx2, my2]
                     box_roi = _frame2[face_box[1]:face_box[3] - 1, face_box[0]:face_box[2] - 1, :]
                 output_dir = "/home/pcms/catkin_ws/src/beginner_tutorials/src/m1_evidence/"
-                file_name="guest"+str(nigga_i)
+                file_name="guest"+str(guest_idx)
 
                 promt_guest_feature= '''
                 question1: how old is the guy, give me a range
@@ -516,12 +516,12 @@ if __name__ == "__main__":
                 print("Upload Status Code:", response.status_code)
                 upload_result = response.json()
                 print("sent image")
-                if  nigga_i == 1:
+                if  guest_idx == 1:
                     number=4
                     who_help = "where have empty seat, just give me number in [1,2,3,4,5], there should be " +str(number)+ " numbers, answer format: ******[numbers]******" #correct the numbers**********************
                     gg = post_message_request("seat1", feature, who_help)
                     print(gg)
-                elif nigga_i==2:
+                elif guest_idx==2:
                     gg = post_message_request("seat2", feature, "")
                     print(gg)
                 step = "waitempty"
@@ -533,7 +533,7 @@ if __name__ == "__main__":
                 if dictt["Steps"] == 101:
                     gg = post_message_request("-1", "", "")
                     aaa = dictt["Voice"].lower()
-                    if nigga_i == 1:
+                    if guest_idx == 1:
                         host_seat = "0"
                         if "1" not in str(gg): host_seat = "1"
                         if "2" not in str(gg): host_seat = "2"
@@ -557,7 +557,7 @@ if __name__ == "__main__":
                 seat_turn(host_seat)
                 hand_turn_left()
                 host_name,host_drink_name,host_interest_name="john","milk","basketball"
-                if nigga_i == 1:
+                if guest_idx == 1:
                     speak("dear "+host_name+" this is the first guest "+name+" favourite drink is "+drink_name+" interest is "+interest_name)
                     turn(-90) # the chassis left
                     speak("dear "+name+" this is the host "+host_name+" favourite drink is "+host_drink_name+" interest is "+host_interest_name)
@@ -568,7 +568,7 @@ if __name__ == "__main__":
                 step="tell1"
             if step=="tell1":
                 seat_turn(guest1_seat)
-                if nigga_i==2:
+                if guest_idx==2:
                     say("dear "+pre_name +" this is the second guest " + name + " favourite drink is " + drink_name + " interest is " + interest_name)
                     turn(-90) #chassis left
                     gg = post_message_request("feature", feature, "")

@@ -290,9 +290,9 @@ if __name__ == "__main__":
     repeat_cnt=0
     host_name, host_drink_name, host_interest_name = "Antonio ", "Fanta ", "Rugby "
     confirm_command = 0
-    for nigga_i in [1, 2]:
+    for guest_idx in [1, 2]:
         check_cnt = 0
-        if nigga_i == 2:
+        if guest_idx == 2:
             walk_to("guest")
         say_cnt = 0
         while not rospy.is_shutdown():
@@ -325,22 +325,22 @@ if __name__ == "__main__":
                     cx = (x2 - x1) // 2 + x1
                     cy = (y2 - y1) // 2 + y1
                     _, _, d = get_real_xyz(code_depth, cx, cy, 2)
-                    if nigga_i == 1 and cx >= 260 and cx <= 380:  # 320
+                    if guest_idx == 1 and cx >= 260 and cx <= 380:  # 320
                         if score > 0.65 and class_id == 0 and d != 0 and d <= 3000:
                             check_cnt += 1
                             mx1, my1, mx2, my2 = x1, y1, x2, y2
                             yn = 1
-                    elif nigga_i == 2:
+                    elif guest_idx == 2:
                         if score > 0.65 and class_id == 0 and d != 0 and d <= 1800:
                             check_cnt += 1
                             mx1, my1, mx2, my2 = x1, y1, x2, y2
                             yn = 1
                 if yn == 1:
-                    if nigga_i == 1:
+                    if guest_idx == 1:
                         speak11("hello dear guest, please look at my camera on top, I will take you a picture")
                         #time.sleep(1)
                         step = "fp1"
-                    if nigga_i == 2:
+                    if guest_idx == 2:
                         step = "name"
             if step == "fp1":
                 code_image = _frame2.copy()
@@ -359,7 +359,7 @@ if __name__ == "__main__":
                         mx1, my1, mx2, my2 = x1, y1, x2, y2
                         yn = 1
                 if yn == 1:
-                    if nigga_i == 1:
+                    if guest_idx == 1:
                         face_box = [mx1, my1, mx2, my2]
                         box_roi = _frame2[face_box[1]:face_box[3] - 1, face_box[0]:face_box[2] - 1, :]
                         output_dir = "/home/pcms/catkin_ws/src/beginner_tutorials/src/m1_evidence/"
@@ -453,7 +453,7 @@ if __name__ == "__main__":
                     speakooo = "your name is " + name + " your favourite drink is " + drink_name + " your interest is " + interest_name
                     print(speakooo)
                     speak1(speakooo)
-                    if nigga_i == 2:
+                    if guest_idx == 2:
                         print("********************")
                         speak1("dear " + name + " here are the first guest " + pre_name + " features")
                         speak(speech_robot_guest2)
@@ -556,12 +556,12 @@ if __name__ == "__main__":
                 print("Upload Status Code:", response.status_code)
                 upload_result = response.json()
                 print("sent image")
-                if nigga_i == 1:
+                if guest_idx == 1:
                     number = 4
                     who_help = "here have 5 seats(white sofa or a small white chair) please tell me where have empty seat(white sofa or a small white chair), just give me number in [1,2,3,4,5], there should be 4 numbers, answer format: ******[numbers]******, for example ******[1,2,3,4]******"  # correct the numbers**********************
                     gg = post_message_request("seat1", "", who_help)
                     print(gg)
-                elif nigga_i == 2:
+                elif guest_idx == 2:
                     gg = post_message_request("seat2", "", "")
                     print(gg)
                 speak1("dear guest, please stand on my left side")
@@ -576,11 +576,11 @@ if __name__ == "__main__":
                     gg = post_message_request("-1", "", "")
                     aaa = dictt["Voice"].lower()
                     aab = dictt["answer"].lower()
-                    if nigga_i == 1:
+                    if guest_idx == 1:
                         seat_list = aaa
                     else:
                         seat_list = aab
-                    if nigga_i == 1:
+                    if guest_idx == 1:
                         host_seat = "0"
                         if "1" not in str(aaa): host_seat = "1"
                         if "2" not in str(aaa): host_seat = "2"
@@ -611,7 +611,7 @@ if __name__ == "__main__":
                 host_name, host_drink_name, host_interest_name = "Antonio ", "Fanta ", "Rugby "
                 step = "tell1"
             if step == "tell1":
-                if nigga_i == 2:
+                if guest_idx == 2:
                     seat_turn(guest1_seat)
                     time.sleep(1)
                     speak(
@@ -641,11 +641,11 @@ if __name__ == "__main__":
                     seat_turn("3")
                     tunring_hh = "3"
                 print("seat_list", seat_list)
-                if nigga_i == 1:
+                if guest_idx == 1:
                     gg = post_message_request("feature", "", "")
                 speak("dear guest " + name + " the way I am facing is a empty seat, please have a sit")
                 step = "fp"
-                if nigga_i==2:
+                if guest_idx==2:
                     question = "give me one similarity between the interest of " + interest_name + ", " + pre_interest + " and " + host_interest_name + "    (just use 15 words to describe)"
                     gg = post_message_request("interest", question, question)
                 if tunring_hh=="1":
@@ -658,7 +658,7 @@ if __name__ == "__main__":
                     speak("which is the right side of the long sofa")
                 elif tunring_hh=="3":
                     speak("which is the middle small white seat")
-                if nigga_i == 1:
+                if guest_idx == 1:
                     while True:
                         r = requests.get("http://172.20.10.5:8888/Fambot", timeout=10)
                         response_data = r.text
@@ -669,7 +669,7 @@ if __name__ == "__main__":
                             aaa = dictt["Voice"].lower()
                             speech_robot_guest2 = aaa
                             break
-                if nigga_i == 2:
+                if guest_idx == 2:
                     while True:
                         r = requests.get("http://172.20.10.5:8888/Fambot", timeout=10)
                         response_data = r.text

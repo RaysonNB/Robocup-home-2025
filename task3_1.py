@@ -278,14 +278,14 @@ if __name__ == "__main__":
     pre_s = ""
     
     confirm_command = 0
-    for nigga_i in [1, 2]:
+    for guest_idx in [1, 2]:
         check_cnt = 0
         walk_to("guest")
         # time.sleep(1)
-        if nigga_i == 1:
+        if guest_idx == 1:
             speak1("hello dear guest, can u stand 2 meters in front of me, i will take you a picture")
             speak1("please walk backward until the camera can see your face and shoulder")
-        if nigga_i == 2:
+        if guest_idx == 2:
             step = "name"
         say_cnt=0
         while not rospy.is_shutdown():
@@ -348,16 +348,16 @@ if __name__ == "__main__":
                     cy = (y2 - y1) // 2 + y1
                     _, _, d = get_real_xyz(code_depth, cx, cy, 2)
                     if score > 0.65 and class_id == 0 and d != 0:
-                        if nigga_i == 1 and 1500 <= d <= 1800:
+                        if guest_idx == 1 and 1500 <= d <= 1800:
                             check_cnt += 1
                             mx1, my1, mx2, my2 = x1, y1, x2, y2
                             yn = 1
-                        elif nigga_i == 2 and d <= 1800:
+                        elif guest_idx == 2 and d <= 1800:
                             check_cnt += 1
                             mx1, my1, mx2, my2 = x1, y1, x2, y2
                             yn = 1
                 if yn == 1:
-                    if nigga_i == 1:
+                    if guest_idx == 1:
                         face_box = [mx1, my1, mx2, my2]
                         box_roi = _frame2[face_box[1]:face_box[3] - 1, face_box[0]:face_box[2] - 1, :]
                         output_dir = "/home/pcms/catkin_ws/src/beginner_tutorials/src/m1_evidence/"
@@ -530,12 +530,12 @@ if __name__ == "__main__":
                 print("Upload Status Code:", response.status_code)
                 upload_result = response.json()
                 print("sent image")
-                if nigga_i == 1:
+                if guest_idx == 1:
                     number = 4
                     who_help = "here have 5 seats please tell me where have empty seat(chair), just give me number in [1,2,3,4,5], there should be " + str(number) + " numbers, answer format: ******[numbers]******, for example ******[1,2,3,4]******"  # correct the numbers**********************
                     gg = post_message_request("seat1", "", who_help)
                     print(gg)
-                elif nigga_i == 2:
+                elif guest_idx == 2:
                     gg = post_message_request("seat2", "", "")
                     print(gg)
                 step = "waitempty"
@@ -548,11 +548,11 @@ if __name__ == "__main__":
                     gg = post_message_request("-1", "", "")
                     aaa = dictt["Voice"].lower()
                     aab = dictt["answer"].lower()
-                    if nigga_i == 1:
+                    if guest_idx == 1:
                         seat_list = aaa
                     else:
                         seat_list = aab
-                    if nigga_i == 1:
+                    if guest_idx == 1:
                         host_seat = "0"
                         if "1" not in str(aaa): host_seat = "1"
                         if "2" not in str(aaa): host_seat = "2"
@@ -583,7 +583,7 @@ if __name__ == "__main__":
                 seat_turn(host_seat)
                 time.sleep(1)
                 host_name, host_drink_name, host_interest_name = "john", "milk ", "football "
-                if nigga_i == 1:
+                if guest_idx == 1:
                     speak(
                         "dear " + host_name + " this is the first guest " + name + " favourite drink is " + drink_name + " interest is " + interest_name)
                     seat_turn_back(host_seat)
@@ -604,7 +604,7 @@ if __name__ == "__main__":
                 step = "tell1"
             if step == "tell1":
 
-                if nigga_i == 2:
+                if guest_idx == 2:
                     seat_turn(guest1_seat)
                     time.sleep(1)
                     speak(
